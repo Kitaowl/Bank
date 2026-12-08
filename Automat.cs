@@ -8,6 +8,7 @@ namespace Bank
     internal class Automat
     {
         private readonly Dictionary<decimal, int> _iloscMonet = new Dictionary<decimal, int>();
+        private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>();
         private readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
         // Stwórz metodę WrzucMonete
@@ -16,6 +17,7 @@ namespace Bank
             foreach (decimal nominal in _przyjmowaneMonety)
             {
                 _iloscMonet[nominal] = 0;
+                _maxPojemnosc[nominal] = 10;
             }
         }
         public void WrzucMonete(KontoBankowe konto, string moneta)
@@ -30,7 +32,7 @@ namespace Bank
                 return;
             }
 
-            bool czyPrzyjeta = false;
+            bool czyPrzyjeta = false;   
 
             // Sprawdź czy monety są z zakresu _przyjmowaneMonety
             foreach (decimal nominal in _przyjmowaneMonety)
@@ -60,15 +62,15 @@ namespace Bank
             }
             Console.WriteLine($"Łączna wartość wszystkich monet: {sumaWszystkich} zł");
         }
-        private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>()
-        {
-            { 5, 10 },
-            { 2, 10 },
-            { 1, 10 },
-            { 0.5m, 10 },
-            { 0.2m, 10 },
-            { 0.1m, 10 }
-        };
+        //private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>()
+        //{
+        //    { 5, 10 },
+        //    { 2, 10 },
+        //    { 1, 10 },
+        //    { 0.5m, 10 },
+        //    { 0.2m, 10 },
+        //    { 0.1m, 10 }
+        //};
 
         public void WrzucMonety(KontoBankowe konto, string ciagMonet)
         {
@@ -101,6 +103,7 @@ namespace Bank
                         }
                         else
                         {
+                            Console.WriteLine($"Brak miejsca na monetę {nominal} zł – moneta zwrócona.");
                             zwroconeSztuki++;
                         }
                         break;

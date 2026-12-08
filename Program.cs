@@ -15,11 +15,14 @@ namespace Bank
             for (int i = 0; i < 15; i++) spamMonet += "5 ";
             automat.WrzucMonety(kontoBankowe, spamMonet.Trim());
 
-            Console.WriteLine();
+            Console.WriteLine();    
             Console.WriteLine(kontoBankowe.StanKonta());
             Console.WriteLine("Historia wpłat: " + kontoBankowe.PobierzHistorie());
             Console.WriteLine("Numer konta: " + kontoBankowe.Numer);
             automat.PokazMonety();
+
+            KontoBankowe drugieKonto = new KontoBankowe();
+            Console.WriteLine("Numer drugiego konta: " + drugieKonto.Numer);
         }
     }
 }
