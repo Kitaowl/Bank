@@ -57,5 +57,33 @@ namespace Bank
             _saldo -= kwota;
             return true;
         }
+
+        public decimal SumaWplat()
+{
+    decimal suma = 0;
+    foreach (decimal kwota in _historiaWplat)
+    {
+        suma += kwota;
+    }
+    return suma;
+}
+
+        public decimal NajwiekszaWplata()
+        {
+            if (_historiaWplat.Count == 0)
+            {
+                return 0;
+            }
+        
+            decimal max = _historiaWplat[0];
+            foreach (decimal kwota in _historiaWplat)
+            {
+                if (kwota > max)
+                {
+                    max = kwota;
+                }
+            }
+            return max;
+        }
     }
 }
