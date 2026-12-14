@@ -1,4 +1,5 @@
 ﻿using Bank;
+using Bank_etap_pierwszy;
 
 namespace Bank
 {
@@ -23,6 +24,17 @@ namespace Bank
 
             KontoBankowe drugieKonto = new KontoBankowe();
             Console.WriteLine("Numer drugiego konta: " + drugieKonto.Numer);
+
+            Bankomat bankomat = new Bankomat();
+            bankomat.ZaladujMonety(5, 4);
+            bankomat.ZaladujMonety(2, 5);
+
+            bankomat.Wyplac(kontoBankowe, 12);
+            bankomat.Wyplac(kontoBankowe, 999);
+            bankomat.Wyplac(kontoBankowe, 3);
+
+            Console.WriteLine(kontoBankowe.StanKonta());
+            bankomat.PokazMonety();
         }
     }
 }

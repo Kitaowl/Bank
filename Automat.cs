@@ -9,7 +9,7 @@ namespace Bank
     {
         private readonly Dictionary<decimal, int> _iloscMonet = new Dictionary<decimal, int>();
         private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>();
-        private readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
+        public static readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
         // Stwórz metodę WrzucMonete
         public Automat()
