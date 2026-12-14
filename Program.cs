@@ -1,4 +1,5 @@
-﻿using Bank;
+﻿using System;
+using Bank;
 using Bank_etap_pierwszy;
 
 namespace Bank
@@ -7,34 +8,28 @@ namespace Bank
     {
         static void Main(string[] args)
         {
-            KontoBankowe kontoBankowe = new KontoBankowe();
+            KontoBankowe konto = new KontoBankowe();
             Automat automat = new Automat();
+            Bankomat bankomat = new Bankomat();
 
-            automat.WrzucMonety(kontoBankowe, "5 2 1 0.5 0.2 abc 3");
+            automat.WrzucMonety(konto, "5 2 1 0.5");
+            automat.WrzucMonete(konto, "2");
+            automat.WrzucMonety(konto, "abc 999");
 
-            string spamMonet = "";
-            for (int i = 0; i < 15; i++) spamMonet += "5 ";
-            automat.WrzucMonety(kontoBankowe, spamMonet.Trim());
+            bankomat.ZaladujMonety(5, 3);
+            bankomat.ZaladujMonety(2, 3);
+            bankomat.Wyplac(konto, 7);
 
-            Console.WriteLine();    
-            Console.WriteLine(kontoBankowe.StanKonta());
-            Console.WriteLine("Historia wpłat: " + kontoBankowe.PobierzHistorie());
-            Console.WriteLine("Numer konta: " + kontoBankowe.Numer);
-            automat.PokazMonety();
+            Console.WriteLine(konto.StanKonta());
+            Console.WriteLine("Suma wpłat: " + konto.SumaWplat());
+
+            Console.WriteLine("Największa wpłata: " + konto.NajwiekszaWplata());
+            Console.WriteLine("Historia wpłat: " + konto.PobierzHistorie());
 
             KontoBankowe drugieKonto = new KontoBankowe();
-            Console.WriteLine("Numer drugiego konta: " + drugieKonto.Numer);
-
-            Bankomat bankomat = new Bankomat();
-            bankomat.ZaladujMonety(5, 4);
-            bankomat.ZaladujMonety(2, 5);
-
-            bankomat.Wyplac(kontoBankowe, 12);
-            bankomat.Wyplac(kontoBankowe, 999);
-            bankomat.Wyplac(kontoBankowe, 3);
-
-            Console.WriteLine(kontoBankowe.StanKonta());
-            bankomat.PokazMonety();
+            Console.WriteLine("Drugie konto -> " + drugieKonto.StanKonta()
+                + ", suma wpłat: " + drugieKonto.SumaWplat()
+                + ", max wpłata: " + drugieKonto.NajwiekszaWplata());
         }
     }
 }

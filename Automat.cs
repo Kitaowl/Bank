@@ -11,7 +11,6 @@ namespace Bank
         private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>();
         public static readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
-        // Stwórz metodę WrzucMonete
         public Automat()
         {
             foreach (decimal nominal in _przyjmowaneMonety)
@@ -20,9 +19,9 @@ namespace Bank
                 _maxPojemnosc[nominal] = 10;
             }
         }
+
         public void WrzucMonete(KontoBankowe konto, string moneta)
         {
-            // Sprawdzamy czy monetę da się W OGÓLE sparsować na jakiś decimal
             string monetaUjednoliconyZapis = moneta.Replace(",", ".");
             bool czyUdanyParse = decimal.TryParse(monetaUjednoliconyZapis, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartoscMonety);
 
@@ -32,12 +31,10 @@ namespace Bank
                 return;
             }
 
-            bool czyPrzyjeta = false;   
+            bool czyPrzyjeta = false;
 
-            // Sprawdź czy monety są z zakresu _przyjmowaneMonety
             foreach (decimal nominal in _przyjmowaneMonety)
             {
-                // jeżeli tak, to zwiększ saldo konta i ilość monet w automacie
                 if (wartoscMonety == nominal)
                 {
                     konto.Wplac(nominal);
@@ -46,12 +43,14 @@ namespace Bank
                     czyPrzyjeta = true;
                 }
             }
+
             if (!czyPrzyjeta)
             {
                 Console.WriteLine("Takiej monety nie znam.");
             }
         }
-    public void PokazMonety()
+
+        public void PokazMonety()
         {
             decimal sumaWszystkich = 0;
             Console.WriteLine("Stan monet w automacie:");
@@ -62,21 +61,13 @@ namespace Bank
             }
             Console.WriteLine($"Łączna wartość wszystkich monet: {sumaWszystkich} zł");
         }
-        //private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>()
-        //{
-        //    { 5, 10 },
-        //    { 2, 10 },
-        //    { 1, 10 },
-        //    { 0.5m, 10 },
-        //    { 0.2m, 10 },
-        //    { 0.1m, 10 }
-        //};
 
         public void WrzucMonety(KontoBankowe konto, string ciagMonet)
         {
             string[] monety = ciagMonet.Split(' ');
             int przyjeteSztuki = 0;
             int zwroconeSztuki = 0;
+            decimal sumaPrzyjetych = 0;
 
             foreach (string moneta in monety)
             {
@@ -97,9 +88,9 @@ namespace Bank
                         czyZnanyNominal = true;
                         if (_iloscMonet[nominal] < _maxPojemnosc[nominal])
                         {
-                            konto.Wplac(nominal);
                             _iloscMonet[nominal]++;
                             przyjeteSztuki++;
+                            sumaPrzyjetych += nominal;
                         }
                         else
                         {
@@ -114,6 +105,11 @@ namespace Bank
                 {
                     zwroconeSztuki++;
                 }
+            }
+
+            if (sumaPrzyjetych > 0)
+            {
+                konto.Wplac(sumaPrzyjetych);
             }
 
             Console.WriteLine($"Wrzuceno ciąg: \"{ciagMonet}\" -> Przyjęto monet: {przyjeteSztuki}, Zwrócono monet: {zwroconeSztuki}");
