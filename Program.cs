@@ -11,10 +11,15 @@ namespace Bank
             KontoBankowe konto = new KontoBankowe();
             Automat automat = new Automat();
             Bankomat bankomat = new Bankomat();
+            Wplatomat wplatomat = new Wplatomat();
 
             automat.WrzucMonety(konto, "5 2 1 0.5");
             automat.WrzucMonete(konto, "2");
             automat.WrzucMonety(konto, "abc 999");
+
+            wplatomat.WplacGotowke(konto, 20m);
+            wplatomat.WplacMonety(konto, "1 0.5 0.2 zly");
+            wplatomat.PokazStatystyki();
 
             bankomat.ZaladujMonety(5, 3);
             bankomat.ZaladujMonety(2, 3);

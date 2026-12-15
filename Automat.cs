@@ -11,12 +11,14 @@ namespace Bank
         private readonly Dictionary<decimal, int> _maxPojemnosc = new Dictionary<decimal, int>();
         public static readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
+        private const int DomyslnaPojemnosc = 10;
+
         public Automat()
         {
             foreach (decimal nominal in _przyjmowaneMonety)
             {
                 _iloscMonet[nominal] = 0;
-                _maxPojemnosc[nominal] = 10;
+                _maxPojemnosc[nominal] = DomyslnaPojemnosc;
             }
         }
 
@@ -37,6 +39,11 @@ namespace Bank
             {
                 if (wartoscMonety == nominal)
                 {
+                    if (_iloscMonet[nominal] >= _maxPojemnosc[nominal])
+                    {
+                        Console.WriteLine($"Brak miejsca na monetę {nominal} zł. Moneta zwrócona.");
+                        return;
+                    }
                     konto.Wplac(nominal);
                     _iloscMonet[nominal]++;
                     Console.WriteLine("Moneta przyjęta: " + nominal);
@@ -64,7 +71,7 @@ namespace Bank
 
         public void WrzucMonety(KontoBankowe konto, string ciagMonet)
         {
-            string[] monety = ciagMonet.Split(' ');
+            string[] monety = ciagMonet.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             int przyjeteSztuki = 0;
             int zwroconeSztuki = 0;
             decimal sumaPrzyjetych = 0;

@@ -7,8 +7,6 @@ namespace Bank
     internal class KontoBankowe
     {
         private decimal _saldo;
-
-        //private string _numer; // generowany automatycznie przy tworzeniu konta
         
         public decimal Saldo
         {
@@ -26,7 +24,12 @@ namespace Bank
 
         public string PobierzHistorie()
         {
-            return string.Join(", ", _historiaWplat);
+            if (_historiaWplat.Count == 0)
+            {
+                return "Liczba wpłat: 0 (brak wpłaty)";
+            }
+
+            return $"Liczna wpłat: {_historiaWplat.Count} | Kwoty: {string.Join(", ", _historiaWplat)}";
         }
 
         public string StanKonta()
@@ -59,14 +62,14 @@ namespace Bank
         }
 
         public decimal SumaWplat()
-{
-    decimal suma = 0;
-    foreach (decimal kwota in _historiaWplat)
-    {
-        suma += kwota;
-    }
-    return suma;
-}
+        {
+            decimal suma = 0;
+            foreach (decimal kwota in _historiaWplat)
+            {
+                suma += kwota;
+            }
+            return suma;
+        }
 
         public decimal NajwiekszaWplata()
         {

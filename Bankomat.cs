@@ -22,7 +22,7 @@ namespace Bank_etap_pierwszy
 
         public void ZaladujMonety(decimal nominal, int liczbaMonet)
         {
-            if(!_pojemnik.ContainsKey(nominal))
+            if (!_pojemnik.ContainsKey(nominal))
             {
                 Console.WriteLine($"Nieznany nominał: {nominal} zł.");
                 return;
@@ -42,7 +42,7 @@ namespace Bank_etap_pierwszy
         {
             if (kwota <= 0)
             {
-                Console.WriteLine("Odmowa wypłayty, kwota musi być większa od zera.");
+                Console.WriteLine("Odmowa wypłaty: kwota musi być większa od zera.");
                 return;
             }
 
@@ -53,7 +53,7 @@ namespace Bank_etap_pierwszy
             }
 
             decimal pozostalo = kwota;
-            Dictionary<decimal, int> doWydaniaa = new Dictionary<decimal, int>();
+            Dictionary<decimal, int> doWydania = new Dictionary<decimal, int>();
 
             foreach (decimal nominal in Automat._przyjmowaneMonety)
             {
@@ -63,8 +63,8 @@ namespace Bank_etap_pierwszy
 
                 if (uzyte > 0)
                 {
-                    doWydaniaa[nominal] = uzyte;
-                    pozostalo -= uzyte * nominal;
+                    doWydania[nominal] = uzyte;
+                    pozostalo = Math.Round(pozostalo - uzyte * nominal, 2);
                 }
             }
 
@@ -81,14 +81,15 @@ namespace Bank_etap_pierwszy
             }
 
             Console.WriteLine($"Wypłacono {kwota} zł. Wydane monety:");
-            foreach (var kvp in doWydaniaa)
+            foreach (var kvp in doWydania)
             {
                 _pojemnik[kvp.Key] -= kvp.Value;
                 Console.WriteLine($"- {kvp.Key} zł: {kvp.Value} szt.");
             }
         }
-            public void PokazMonety()
-            {
+
+        public void PokazMonety()
+        {
             decimal suma = 0;
             Console.WriteLine("Stan monet w bankomacie:");
 
